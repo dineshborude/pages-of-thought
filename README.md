@@ -1,6 +1,6 @@
 # Pages of Thought
 
-A quiet literary home for poems, articles, overthinkings, notes, and vision boards. This is a build-free static site: add a page to `posts.js`, commit it, and GitHub Pages will publish it automatically.
+A quiet literary home for poems, articles, overthinkings, notes, and vision boards. This is a build-free static site: add a page to `posts.js`, commit it, and GitHub Pages will publish it automatically after the one-time setup below.
 
 ## Add a page
 
@@ -31,8 +31,8 @@ Place your image files in the repository (make an `images` folder if needed). Ke
 
 ## Publish
 
-1. Open `posts.js` on GitHub and choose **Edit** (or edit it locally).
-2. Add or update a page, then commit the change to `main`.
-3. The Pages workflow deploys the site. Check the **Actions** tab for its status.
+1. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**. This one-time setting must be enabled by an account with repository admin access.
+2. Open **Actions → Deploy Pages** and run the workflow on `main` for the first deployment.
+3. For each new page, edit `posts.js` (or edit it locally), then commit the change to `main`. The workflow deploys each update automatically.
 
-The first deployment may take a few minutes. The site address will be `https://dineshborude.github.io/pages-of-thought/`. If Pages has not been enabled automatically by the workflow, open **Settings → Pages** and set the source to **GitHub Actions**.
+The first deployment may take a few minutes. The site address will be `https://dineshborude.github.io/pages-of-thought/`.
