@@ -73,6 +73,14 @@ h2 { margin-bottom: 0; font-size: clamp(2.1rem, 4vw, 3.35rem); letter-spacing: -
 .entry:nth-child(4n + 2) { background: #f2efe7; }
 .entry:nth-child(4n + 3) { background: #f3f0f3; }
 .entry-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
+.entry-meta-left { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+.entry-engagement { display: inline-flex; align-items: center; gap: .65rem; flex-shrink: 0; }
+.view-count { color: #8b8b7d; font-size: .64rem; white-space: nowrap; }
+.heart-button { display: inline-flex; align-items: center; gap: .25rem; min-width: 2.8rem; height: 1.8rem; padding: 0 .45rem; border: 1px solid var(--line); border-radius: 99px; background: rgba(250, 248, 242, .75); color: var(--muted); cursor: pointer; font: 600 .68rem var(--sans); transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.heart-button:hover { border-color: #d5a38f; transform: translateY(-1px); }
+.heart-button[aria-pressed="true"] { border-color: #dca490; background: #f4e7df; color: #b65f43; }
+.heart-mark { font-family: Georgia, serif; font-size: 1.05rem; line-height: 1; }
+.like-count { min-width: .55rem; }
 .entry-category { display: inline-flex; align-items: center; gap: .4rem; color: var(--green); font-size: .61rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .entry-category::before { width: .38rem; height: .38rem; border-radius: 50%; background: var(--orange); content: ""; }
 .entry-date { color: #8b8b7d; font-size: .64rem; }
@@ -125,6 +133,9 @@ h2 { margin-bottom: 0; font-size: clamp(2.1rem, 4vw, 3.35rem); letter-spacing: -
   .search-box { min-width: 0; border-bottom: 1px solid var(--line); }
   .filters { gap: .2rem; }
   .filter-button { padding: .48rem .6rem; }
+  .entry-meta { gap: .5rem; }
+  .entry-meta-left { gap: .45rem; }
+  .entry-engagement { gap: .35rem; }
   .footer { flex-wrap: wrap; }
   .footer > p { order: 3; width: 100%; }
 }

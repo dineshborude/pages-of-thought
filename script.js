@@ -39,13 +39,107 @@ function safeImageSource(source) {
   }
 }
 
+function pageId(page) {
+  const title = (page.title || "untitled").toLocaleLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${title}-${page.date || "undated"}`;
+}
+
+function readStoredNumber(key, fallback = 0) {
+  try {
+    const value = Number.parseInt(localStorage.getItem(key), 10);
+    return Number.isFinite(value) && value >= 0 ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function storeNumber(key, value) {
+  try { localStorage.setItem(key, String(value)); } catch { /* Storage can be unavailable in private contexts. */ }
+}
+
+function readStoredBoolean(key) {
+  try { return localStorage.getItem(key) === "true"; } catch { return false; }
+}
+
+function storeBoolean(key, value) {
+  try { localStorage.setItem(key, value ? "true" : "false"); } catch { /* Storage can be unavailable in private contexts. */ }
+}
+
+function getEngagement(page) {
+  const id = pageId(page);
+  const viewKey = `pages-of-thought:view:${id}`;
+  const likeKey = `pages-of-thought:like:${id}`;
+  const views = readStoredNumber(viewKey);
+  const likes = readStoredNumber(`${likeKey}:count`);
+  const liked = readStoredBoolean(`${likeKey}:liked`);
+
+  if (readStoredBoolean(`${viewKey}:seen`) === false) {
+    storeBoolean(`${viewKey}:seen`, true);
+    storeNumber(viewKey, views + 1);
+  }
+
+  return { id, viewKey, likeKey, views: readStoredNumber(viewKey), likes, liked };
+}
+
+function createEngagement(page) {
+  const engagement = getEngagement(page);
+  const controls = document.createElement("div");
+  controls.className = "entry-engagement";
+  controls.setAttribute("aria-label", `Engagement for ${page.title || "Untitled"}`);
+
+  const views = document.createElement("span");
+  views.className = "view-count";
+  views.title = "Unique views in this browser";
+  views.setAttribute("aria-label", `${engagement.views} unique views in this browser`);
+  views.textContent = `◉ ${engagement.views}`;
+
+  const heart = document.createElement("button");
+  heart.type = "button";
+  heart.className = "heart-button";
+  heart.setAttribute("aria-pressed", String(engagement.liked));
+  heart.setAttribute("aria-label", engagement.liked ? "Unlike this page" : "Like this page");
+  heart.title = engagement.liked ? "Unlike" : "Like";
+
+  const heartMark = makeText("span", "heart-mark", "♡");
+  const likeCount = makeText("span", "like-count", String(engagement.likes));
+  heart.append(heartMark, likeCount);
+
+  if (engagement.liked) {
+    heartMark.textContent = "♥";
+  }
+
+  heart.addEventListener("click", () => {
+    const isLiked = heart.getAttribute("aria-pressed") === "true";
+    const nextLiked = !isLiked;
+    const currentLikes = readStoredNumber(`${engagement.likeKey}:count`);
+    const nextLikes = Math.max(0, currentLikes + (nextLiked ? 1 : -1));
+    storeBoolean(`${engagement.likeKey}:liked`, nextLiked);
+    storeNumber(`${engagement.likeKey}:count`, nextLikes);
+    heart.setAttribute("aria-pressed", String(nextLiked));
+    heart.setAttribute("aria-label", nextLiked ? "Unlike this page" : "Like this page");
+    heart.title = nextLiked ? "Unlike" : "Like";
+    heartMark.textContent = nextLiked ? "♥" : "♡";
+    likeCount.textContent = String(nextLikes);
+  });
+
+  controls.append(views, heart);
+  return controls;
+}
+
 function createEntry(page) {
   const article = document.createElement("article");
   article.className = "entry";
   const meta = document.createElement("div");
   meta.className = "entry-meta";
-  meta.append(makeText("span", "entry-category", categoryNames[page.category] || "Note"));
-  if (page.date) meta.append(makeText("time", "entry-date", formatDate(page.date)));
+
+  const leftMeta = document.createElement("div");
+  leftMeta.className = "entry-meta-left";
+  leftMeta.append(makeText("span", "entry-category", categoryNames[page.category] || "Note"));
+  if (page.date) leftMeta.append(makeText("time", "entry-date", formatDate(page.date)));
+
+  meta.append(leftMeta, createEngagement(page));
   article.append(meta, makeText("h3", "", page.title || "Untitled"));
   if (page.excerpt) article.append(makeText("p", "entry-excerpt", page.excerpt));
 
