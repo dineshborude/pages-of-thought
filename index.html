@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3eb">
+    <meta name="description" content="A quiet little home for poems, essays, overthinkings, and things still becoming.">
+    <title>Pages of Thought — a little room to think</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="posts.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Pages of Thought home"><span class="wordmark-mark">p.</span> pages of thought</a>
+      <a class="top-link" href="#about">A little about this place <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> notes from a mind in motion</p>
+          <h1 id="hero-title">A little room<br>for <em>everything</em><br>on your mind.</h1>
+          <p class="hero-intro">Poems, passing thoughts, big ideas, and the pictures that feel like somewhere you’re going.</p>
+          <a class="scroll-link" href="#pages">Wander through <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <span class="orbit-spark spark-one">✳</span><span class="orbit-spark spark-two">✳</span>
+          <div class="hero-note"><span class="note-pin"></span><p>let it be<br><em>a little unfinished</em></p><span class="note-doodle">〰</span></div>
+          <span class="art-caption">a collection of almosts<br>and what-ifs</span>
+        </div>
+        <span class="hero-index" aria-hidden="true">01 — ∞</span>
+      </section>
+
+      <section class="pages-section" id="pages" aria-labelledby="pages-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">the notebook</p><h2 id="pages-title">Pages, as they come.</h2></div>
+          <p class="section-aside">No order, no rules.<br>Just follow what catches your eye.</p>
+        </div>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filter pages by type" id="filters"></div>
+          <label class="search-box"><span class="sr-only">Search pages</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a thought…" autocomplete="off"></label>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="entries" id="entries"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-star" aria-hidden="true">✳</span>
+          <p class="empty-title">This page is still becoming.</p>
+          <p>There’s nothing here just yet. Some thoughts take their time.</p>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-mark" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">a note to self</p><h2>Make a home for<br>the things you <em>feel.</em></h2></div>
+        <p class="about-copy">This is a small, growing collection of words and worlds. A place to keep the poem that arrived on a walk, the idea you can’t stop turning over, and the images that make the future feel close. Add a page whenever you’re ready.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="wordmark" href="#top"><span class="wordmark-mark">p.</span> pages of thought</a><p>Made of words, wishes &amp; a little wondering.</p><a class="back-top" href="#top">Back to the beginning ↑</a></footer>
+  </body>
+</html>
