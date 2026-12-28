@@ -19,7 +19,7 @@ window.thoughtPages = [
     title: "Dear ex-bestfriend ❤",
     category: "poem",
     date: "2026-12-28",
-    excerpt: "A letter to an old friend, and the memories that still make you smile.",
+    excerpt: "A letter to an old friend, and the memories that still make me smile.",
     content: [
       "It's been a long time we didn't have a good conversation! I know, I hold not much importance for you! But for me, you do! And always will! I still remember everything we talked about! And most importantly, all the other things that happened! I remember your promises and most importantly I remember mine too! And also, I remember how much each of us had strived to keep them! Well maybe, none of us did! But hey, I didn't want to make you feel bad or anything nor do I come all this way to remind you of me!",
       "This letter is a long due, probably a bit too late or maybe a bit too early! But then there could be no better time!",
