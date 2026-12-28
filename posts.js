@@ -16,6 +16,22 @@ window.thoughtPages = [
     ]
   },
   {
+    title: "Dear ex-bestfriend ❤",
+    category: "poem",
+    date: "2026-12-28",
+    excerpt: "A letter to an old friend, and the memories that still make you smile.",
+    content: [
+      "It's been a long time we didn't have a good conversation! I know, I hold not much importance for you! But for me, you do! And always will! I still remember everything we talked about! And most importantly, all the other things that happened! I remember your promises and most importantly I remember mine too! And also, I remember how much each of us had strived to keep them! Well maybe, none of us did! But hey, I didn't want to make you feel bad or anything nor do I come all this way to remind you of me!",
+      "This letter is a long due, probably a bit too late or maybe a bit too early! But then there could be no better time!",
+      "By the way, I saw your pictures the other day! No, I wasn't stalking you! I stopped doing that when all it did was provide me with regret! Regret of never being a good friend to be remembered, to be trusted! But looking at your smiling face, I can't help but smile like an idiot, as always is the case! Your smile still reached your eyes you know?",
+      "So how're you? And how's life!? Probably much better and easier without me being a part of it!",
+      "I've spent countless nights and days trying to convince myself that you're gone! To convince myself that I've finally lost you because of my own mistakes and stupidity! It was difficult, you know! You were like my home! And we never expect our homes to stray away from us, do we? But sometimes they do! They stop being our homes & shelter other lives! And no I won't end this with hatred since you don't deserve this!",
+      "Lying here since last 10 minutes, all I can think of is the fun we had!",
+      "I just hope you remember this moron, who was once your friend! Maybe, spend a few moments to remember my voice because one day all that'll remain is this msg getting lost eternally in time!",
+      "Damn, I miss you.\nYour,\nex-bestfriend. 😌"
+    ]
+  },
+  {
     title: "A place to begin",
     category: "note",
     date: "2026-12-28",
